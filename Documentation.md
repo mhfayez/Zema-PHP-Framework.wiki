@@ -16,7 +16,7 @@
 * [Controllers](#controllers)
 * [Models](#models)
 * [Usage](#usage)
-* [Scoffolding](#Scaffolding)
+* [Scaffolding](#scaffolding)
 
 ## Server Requirements ##
 
