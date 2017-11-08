@@ -35,8 +35,7 @@ Download, unzip and put in the root directory of your web server e.g www or htdo
 
 set Development environment, Database name, database user-name and password in config.php file as follows
 
-```
-#!php
+```php
 <?php 
 /**
 *config.php
@@ -63,8 +62,7 @@ Be sure to enable the mod_rewrite module in apache
 
 And from a browser you will use the service as :
 
-```
-#!html
+```html
 
     http://localhost/path_to_your_mvc_public_folder
 
@@ -80,8 +78,7 @@ View is generated from template files that contains ZEMA data tags and Partial t
 
 #### Example of a main template #####
 
-```
-#!html
+```html
  <!DOCTYPE html>
  <html lang="en">
  <head>
@@ -131,10 +128,9 @@ Second arguemtn is the VALUE we want to set for that TAG
 
 For example, the following will substitute any instance of ***ASIDE-MENU*** Tag, found in the partial template loaded by a controller, with the list {'Zema PHP framework', 'Ruby on Rails', 'AngularJS'}
 
-```
-#!php
+```php
 <?php
- $menu = $this->setTag(TAGS['aside_menu'], {'Zema PHP framework', 'Ruby on Rails', 'AngularJS'});
+         $menu = $this->setTag(TAGS['aside_menu'], {'Zema PHP framework', 'Ruby on Rails', 'AngularJS'});
 
 ```
 
@@ -155,8 +151,7 @@ Partial tags and data tags both are capitalized and enclosed in curly brackets e
 
 You can find a list of data tags as an associative array constant in the config.php file.
 
-```
-#!php
+```php
 <?php
 //Tags used in views  and  partials
 const TAGS = [
@@ -206,8 +201,7 @@ and contents are loaded within this main.html when needed.
 
 _main-menu.html partial
 
-```
-#!html
+```html
 <div class="nav-bar right">
     <ul class="button-group">
         {ZEMA_MAIN_MENU}
@@ -224,8 +218,7 @@ Note: The partial filename could be of any format. It is recommended to prefix t
 
 The above _main-menu.html partial can be used in the main.html template as follows
 
-```
-#!html
+```html
  <!DOCTYPE html>
  <html lang="en">
  <head>  
@@ -250,8 +243,7 @@ For brevity the outermost html tags like <UL>, <OL> or <TABLE> are not generated
 
 For example its easier to understand and manipulate the following code.
 
-```
-#!html
+```html
 <div class="nav-bar right">
     <ul class="button-group">
         {ZEMA_MAIN_MENU}
@@ -261,8 +253,7 @@ For example its easier to understand and manipulate the following code.
 
 Instead of the following where the front-end developer would not know if it will render the menu in a list or table or ... and for setting the class one would need to change the back-end code.
 
-```
-#!html
+```html
 <div class="nav-bar right">
     {ZEMA_MAIN_MENU}
 </div>
@@ -279,6 +270,7 @@ Instead of the following where the front-end developer would not know if it will
    For Example
 
 ```php
+<?php
      $menu = $this->make($titles, 'a', 'href = '.ZEMA_ROOT.'/articles')->get();
 ```
    Where $titles is an array of some title e.g [0=>['id'=>1, 'title'=>'Zema PHP framework'], 1=>['id'=>2, 'title'=>'Python']], Will generate something like the following
@@ -294,12 +286,14 @@ This anchor tag can then be wrapped in any other tag e.g ***li***, or inner and 
 For example:
 
 ```php
+<?php
         $menu->addTag('td')->addTag('tr');
 ```
 
 Then the ZEMA_TAG which will be used in the template kan be assigned the value of $menu. For example the aside_menu is set like this
 
 ```php
+<?php    
         $this->setTag(TAGS['aside_menu'], $menu);
 ```
 which can be used in the template as follows.
@@ -346,8 +340,7 @@ Two different aproaches to add ekstra elements(buttons etc) to any list generate
 
 I. Directly using html in the controller
 
-```
-#!php
+```php
 <?php
     $deleteButton = ' <form action="'.ZEMA_ARTICLES.'delete/$id" method="post" style="display:inline;">'.
                 '<input type="hidden" name="_METHOD" value="DELETE">'.
@@ -361,8 +354,7 @@ This approach will polute controller with html code
 
 II. Create a partial and put it in the views/partials/elements folder and user getContent() method
 
-```
-#!php
+```php
 <?php
 
      $buttons[] = $this->getContents('elements/_button-group');
@@ -371,8 +363,7 @@ II. Create a partial and put it in the views/partials/elements folder and user g
 
 The following code will add these buttons to the ***$menu***. item
 
-```
-#!php
+```php
 <?php
     //in a real implementation the menu array will come from a Database
     $menu = $this->make({'Zema PHP framework', 'Ruby on Rails', 'AngularJS'}, 'a', 'href = '.ZEMA_ROOT.'/articles')
@@ -384,8 +375,7 @@ This will add the ***Delete*** and ***Edit*** buttons to the **$menu** in a tabl
 
 ***For Example***
 
-```
-#!html
+```html
 
 <table>
     {ZEMA-ASIDE-MENU}
@@ -405,8 +395,7 @@ It will look like this:
 Controllers in Zema PHP Framework are the same as in other MVC frameworks. A controller contains Action methods, chooses the view, fetches data from a model, prepares the data and sets the ZEMA_TAGS.
 Controllers use the Base Controller to inherit some functionality. Following is an example of a controller.
 
-```
-#!php
+```php
     <?php
 
         class Articles extends Controller
@@ -515,8 +504,7 @@ class Article {
 init.php auto loads whenever a file is required.
 
 
-```
-#!php
+```php
 <?php
 session_start();
 'ERROR_REPORTING';
@@ -536,8 +524,7 @@ require_once realpath(__DIR__) . '/routs.php';
 
 ##### To get a resource
 
-```
-#!html
+```html
 
     http://localhost/zemacms/public/{resource name}
     
@@ -549,8 +536,7 @@ require_once realpath(__DIR__) . '/routs.php';
 
 ##### To get a resource by ID
 
-```
-#!html
+```html
     http://localhost/zemacms/public/{resource name}/{id}
  
     Example: To get article  by id: http://localhost/zemacms/public/articles/1
@@ -565,8 +551,7 @@ of the Router class.
 
 Example
 
-```
-#!php
+```php
 <?php
 
     Router::get('articles', 'Articles@getList');
@@ -584,8 +569,7 @@ Article controller.
 
 Now the following url will invoke the getList method of Articles controller
 
-```
-#!html
+```html
 
 http://localhost/zemacms/public/articles
 
@@ -601,8 +585,7 @@ Then : define your routs in rout.php as shown bellow
 
 Last : call Router::notFound();
 
-```
-#!php
+```php
 <?php
 
 Router::parseUrl();
