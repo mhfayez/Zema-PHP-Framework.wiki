@@ -181,8 +181,7 @@ const TAGS = [
 
 In your PHP code (e.g controllers) you can use the correspondig array keys to set the value of a tag e.g to set the value of zema_main_menu TAG you will do the following. 
 
-```
-#!php
+```php
 <?php
 
 $this->setTag(TAGS['main_menu'], {'Home', 'About', 'Contact Us'});
