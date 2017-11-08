@@ -16,6 +16,7 @@
 * [Controllers](#controllers)
 * [Models](#models)
 * [Usage](#usage)
+* [Scoffolding](#Scaffolding)
 
 ## Server Requirements ##
 
@@ -25,7 +26,26 @@
 
 ## Installation ##
 
-Download, unzip and put in the root directory of your web server e.g www or htdocs
+Clone / Download, unzip and put in the root directory of your web server e.g www or htdocs
+
+There is no views folder. If you want to follow the Samples cms example then you must create the views folder manually. 
+
+If you run ``` php make.php app ``` from the scaffold folder then it automatically generate the views folder and some controllers and models.
+
+***Directory structure***
+
+- app
+    - controllers
+    - core
+        - exceptions
+    - models
+    - views
+        - partials
+            - element
+            - form
+            - menu
+- public
+- scaffold
 
 ## Configuration ##
 
@@ -633,6 +653,25 @@ Form's request method is normally GET or POST. To send a PUT resquest you must u
 </form>
 ```
 
+### Scaffolding ###
+
+Zema PHP Framework has a basic scaffolding which can generate controllers, models, view-templates and a full application.
+
+creating a model
+
+``` php make.php model article ```
+
+creating a controller
+
+``` php make.php controller articles ```
+
+creating a view-template 
+
+``` php make.php view main ```
+
+creating an entire application with model, controller and view-template
+
+``` php make.php app ```
 
 ### Conventions ###
 
