@@ -1,4 +1,4 @@
-# Following sample applications  will help you to understand how to use Zema PHP Framework to create an application. #
+#### The following sample code will help you understand how to use Zema PHP Framework to create an application. ####
 
 [Home](https://github.com/mhfayez/Zema-PHP-Framework/wiki/Home)
 
