@@ -100,8 +100,7 @@ Read about tags in the [(documentaion)](https://github.com/mhfayez/Zema-PHP-Fram
     
    For Example
 
-```
-#!php
+```php
 <?php
      $menu = $this->make($titles, 'a', 'href = #')->get();
 ```
@@ -116,16 +115,14 @@ This anchor tag can then be wrapped in any other tag e.g ***li***, or inner and 
 
 For example:
 
-```
-#!php
+```php
 <?php
         $menu->addTag('td')->addTag('tr');
 ```
 
 The ZEMA_TAG which will be used in the template kan then be set with the value of $menu. For example the aside_menu is set like this
 
-```
-#!php
+```php
 <?php
         $this->setTag(TAGS['aside_menu'], $menu);
 ```
@@ -209,10 +206,7 @@ creating an entire application with model, controller and view-template
 
 ### Contribution guidelines ###
 
-* Writing tests
-* Code review
-* Other guidelines
-* ***ToDo***: use namespaces
+* Nothing yet
 
 ### Who do I talk to? ###
 
