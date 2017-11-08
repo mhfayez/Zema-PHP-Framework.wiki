@@ -219,7 +219,7 @@ if($_SERVER['REQUEST_METHOD'] == 'GET') {
 if($_SERVER['REQUEST_METHOD'] == 'POST') {
     Router::post('articles/save', 'Articles@saveArticle');
     Router::post('users/save', 'Users@addUser');
-    Router::post('users/login', 'Users@login'); //Todo: Should be get. its not creating a resource
+    Router::post('users/login', 'Users@login');
 }
 if($_SERVER['REQUEST_METHOD'] == 'PUT') {
     Router::put('articles/edit', 'Articles@editArticle');
