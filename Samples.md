@@ -9,12 +9,12 @@
 
 We will start building our CMS in the following order.
 
-* [configuration](#markdown-header-configuration)
-* [Routs](#markdown-header-routs)
-* [Controller](#markdown-header-controller)
-* [View](#markdown-header-view)
-* [Partial](#markdown-header-partial)
-* [Model](#markdown-header-model)
+* [configuration](#configuration)
+* [Routs](#routs)
+* [Controller](#controller)
+* [View](#view)
+* [Partial](#partial)
+* [Model](#model)
 
 
 ### configuration ###
@@ -27,8 +27,7 @@ A .htaccess file with the rewrite conditions and rewrite rules ships with the Fr
 
 In the following example the public folder is inside the zemacms folder which in turn is in www directory of my Wamp/apache server.
 
-```
-#!html
+```html
 
 RewriteBase /zemacms/public
 ```
@@ -38,8 +37,7 @@ RewriteBase /zemacms/public
 In this version config.php file is used for quite a few things. One of these things is Database information e.g database name, database user, database password etc. Set the values of these constants according to your own database. 
 
 
-```
-#!php
+```php
 <?php
 /**
 *config.php
@@ -57,8 +55,7 @@ create a database and change your-db-name to the name of yor database, the usern
 Now that we have done the configuration, the framework is ready to use the database. Let us create a menus a users and an article table. 
 
 
-```
-#!sql
+```sql
 
 CREATE TABLE `menu` (
   `menu_id` smallint(5) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -70,8 +67,7 @@ CREATE TABLE `menu` (
 Now let us insert some data in menus table
 
 
-```
-#!sql
+```sql
 
 INSERT INTO `menu` (`menu_id`, `menu`, `path`) VALUES
 (1, 'Articles', '/articles'),
@@ -85,8 +81,7 @@ INSERT INTO `menu` (`menu_id`, `menu`, `path`) VALUES
 Create article table
 
 
-```
-#!sql
+```sql
 
 CREATE TABLE `articles` (
   `id` smallint(5) UNSIGNED NOT NULL AUTO_INCREMENT,
@@ -103,8 +98,7 @@ CREATE TABLE `articles` (
 Now let us put some data in articles table
 
 
-```
-#!sql
+```sql
 
 INSERT INTO `articles` (`id`, `title`, `summary`, `body`, `image`, `created_at`, `updated_at`) VALUES
 (1, 'Zema PHP framework', '', 'Zema PHP Framework is an easy to use  PHP framework created  by Homayoon Fayez.\r\nIt is written in PHP and uses PDO\r\n', 'php_framework.png', '2017-06-05 19:06:31', '2017-09-07 15:20:53'),
@@ -120,8 +114,7 @@ INSERT INTO `articles` (`id`, `title`, `summary`, `body`, `image`, `created_at`,
 Create users table
 
 
-```
-#!sql
+```sql
 
 CREATE TABLE `users` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -141,8 +134,7 @@ CREATE TABLE `users` (
 Create a role table
 
 
-```
-#!sql
+```sql
 
 CREATE TABLE `roles` (
   `id` int(11) NOT NULL AUTO_INCREMENT,
@@ -154,8 +146,7 @@ CREATE TABLE `roles` (
 Now put some roles in roles table
 
 
-```
-#!sql
+```sql
 
 INSERT INTO `roles` (`id`, `role_name`) VALUES
 (1, 'Administrator'),
@@ -165,8 +156,7 @@ INSERT INTO `roles` (`id`, `role_name`) VALUES
 Create users_roles table
 
 
-```
-#!sql
+```sql
 
 CREATE TABLE `users_roles` (
   `user_id` int(11) NOT NULL,
@@ -199,13 +189,12 @@ Let us create some routs, controller and the rest
 
 ### Routs ###
 
-[Back](#markdown-header-zema-cms)
+[Back](#zema-cms)
 
 Open app\routs.php file and add the following code to it. If you have directly come to this page and do not to know what this code does then please go to documentation
 
 
-```
-#!php
+```php
 
 <?php
 /**
@@ -245,18 +234,17 @@ Router::notFound();
 We can see that the first rout is of type get, it uses the'articles' rout to invoke the 'getTitles' method of ***Articles*** controller.
 
 
-```
-#!php
+```php
 <?php
 
-Router::get('articles', 'Articles@getTitles');
+    Router::get('articles', 'Articles@getTitles');
 ```
 
 So let us give it the Articles controller and the getTitles method
 
 ### Controller ###
 
-[Back](#markdown-header-zema-cms)
+[Back](#zema-cms)
 
 In the app/controllers folder create Articles.php file and paste the following code in it. 
 
@@ -432,7 +420,7 @@ Let us create the main.html file in the app/views folder
 
 ### View ###
 
-[Back](#markdown-header-zema-cms)
+[Back](#zema-cms)
 
 Folder structure for the views and partials:
 
@@ -450,8 +438,7 @@ alternatively you can use bootstrap or your own css. Just put your stylesheet fi
 The JavaScript files must go into public/js folder.
 
 
-```
-#!html
+```html
 
 <!DOCTYPE html>
 <!--[if IE 9]><html class="lt-ie10" lang="en" > <![endif]-->
@@ -507,11 +494,10 @@ We have {_MAIN-MENU}, {_ARTICLE}, {_ADD-ARTICLE-FORM}, {_EDIT-ARTICLE-FORM} and 
 
 ### Partial ###
 
-[Back](#markdown-header-zema-cms)
+[Back](#zema-cms)
 
 
-```
-#!html
+```html
 <!--  app/views/partials/_article.html -- >
 <article>
     <h3>{ZEMA_ARTICLE_TITLE}</h3>
@@ -527,8 +513,7 @@ We have {_MAIN-MENU}, {_ARTICLE}, {_ADD-ARTICLE-FORM}, {_EDIT-ARTICLE-FORM} and 
 </article>
 ```
 
-```
-#!html
+```html
 <!-- app/views/partials/form/_add-article-form.html -->
 <form action="{ZEMA_ROOT}/articles/save" method="post">
     <div class="row">
@@ -547,8 +532,7 @@ We have {_MAIN-MENU}, {_ARTICLE}, {_ADD-ARTICLE-FORM}, {_EDIT-ARTICLE-FORM} and 
 </form>
 ```
 
-```
-#!html
+```html
 <!-- app/views/partials/form/_edit-article-form.html -->
 <form action="{ZEMA_ROOT}/articles/edit" method="post">
     <div class="row">
@@ -571,8 +555,7 @@ We have {_MAIN-MENU}, {_ARTICLE}, {_ADD-ARTICLE-FORM}, {_EDIT-ARTICLE-FORM} and 
 </form>
 ```
 
-```
-#!html
+```html
 <!-- app/views/partials/menu/_main-menu.html -->
 <div class="nav-bar text-center right">
     <ul class="button-group">
@@ -586,8 +569,7 @@ We have {_MAIN-MENU}, {_ARTICLE}, {_ADD-ARTICLE-FORM}, {_EDIT-ARTICLE-FORM} and 
 </div>
 ```
 
-```
-#!html
+```html
 <!-- app/views/partials/menu/_aside-list.html -->
 <div class="row">
     <div class="large-6 columns"><h5>Articles</h5></div>
@@ -602,8 +584,7 @@ We have {_MAIN-MENU}, {_ARTICLE}, {_ADD-ARTICLE-FORM}, {_EDIT-ARTICLE-FORM} and 
 
 
 
-```
-#!html
+```html
 <!-- app/views/partials/elements/_button-group.html -->
 <div class="input-group-button">
     <a href="{ZEMA_ROOT}/articles/edit/$id" class="button no-margin tiny success">Edit</a>
@@ -621,15 +602,14 @@ Finally we need the Articles model which will be used to get article titles, ima
 
 ### Model ###
 
-[Back](#markdown-header-zema-cms)
+[Back](#zema-cms)
 
 Create the app/model/Article.php file in the models folder and copy paste the following code.
 
 Note: controller file name and class name must start with a capital letter.
 
 
-```
-#!php
+```php
 
 <?php
 
@@ -707,13 +687,12 @@ class Article {
 
 ### Launching the application ###
 
-[Back](#markdown-header-zema-cms)
+[Back](#zema-cms)
 
 
 Now you are ready to launch the application. Fire it from your browser: (/articles is the route we have defined in our routs.php to invoke the getTitles action.
 
-```
-#!html
+```html
    http://localhost/zemacms/public/articles
 ```
 
