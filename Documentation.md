@@ -28,9 +28,22 @@
 
 Clone / Download, unzip and put in the root directory of your web server e.g www or htdocs
 
-There is no views folder. If you want to follow the Samples cms example then you must create the views folder manually. 
+### First Usage ###
 
-If you run ``` php make.php app ``` from the scaffold folder then it automatically generate the views folder and some controllers and models.
+After download, you first need to configure the system by setting dbname, username and password in config.php [configuration](#configuration).
+
+Now you can launch the application from the browser by typing ``` http://localhost/{your-folder-name-in-www}/public ```
+
+This will result in ``` [docs] Malformed rout, rout is not created in rout.php or Controller and Action method does not exist ```
+
+To solve this: you can either manually create a Home controller in the ***controller*** folder or you can use scafolding to create one for you or run the following command to create the whole application.
+
+If you run ``` php make.php app ``` from the scaffold folder then it automatically generate the views folder and some controllers and models. For this to work you first need to configure the system by setting dbname, username and password in config.php
+
+To use scaffolding: go to [Scaffolding](#scaffolding)
+
+Now it should work if you launch the application again ``` http://localhost/{your-folder-name-in-www}/public ```
+
 
 ***Directory structure***
 
